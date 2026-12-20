@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cipsptal2vsk"]
+
+[ext_resource type="Script" uid="uid://mkq2aq4lxrno" path="res://Script/PlayerCharacter/PlayerCharacter.gd" id="1_ttux4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8v542"]
+radius = 0.4
+height = 1.7112458
+
+[node name="PlayerCharacter" type="CharacterBody3D" unique_id=1930434732 node_paths=PackedStringArray("player_camera_view")]
+collision_layer = 4
+collision_mask = 27
+script = ExtResource("1_ttux4")
+player_camera_view = NodePath("Head/Camera3D")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1616788093]
+transform = Transform3D(1, 0, 0, 0, 1.75, 0, 0, 0, 1, 0, 0, 0)
+radial_segments = 6
+rings = 8
+smooth_faces = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1701975755]
+shape = SubResource("CapsuleShape3D_8v542")
+
+[node name="Head" type="Node3D" parent="." unique_id=181510240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=886044043]

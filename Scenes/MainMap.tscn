@@ -1,3 +1,53 @@
 [gd_scene format=3 uid="uid://dwlhgall4rsdk"]
 
-[node name="Node3D" type="Node3D" unique_id=1651825981]
+[ext_resource type="PackedScene" uid="uid://cipsptal2vsk" path="res://Entities/PlayerCharacter/player_character.tscn" id="1_e7g1p"]
+
+[node name="MainMap" type="Node3D" unique_id=1651825981]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=115122389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, -0.5, 100)
+use_collision = true
+collision_mask = 0
+size = Vector3(200, 1, 200)
+
+[node name="PlayerCharacter" parent="." unique_id=1930434732 instance=ExtResource("1_e7g1p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1000001, 0.8556229, 3.6000001)
+
+[node name="Greyboxing" type="Node" parent="." unique_id=863706412]
+
+[node name="OriginalShapes" type="Node" parent="Greyboxing" unique_id=1314096069]
+
+[node name="10x5_Wall" type="CSGBox3D" parent="Greyboxing/OriginalShapes" unique_id=1044365058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(10, 5, 1)
+
+[node name="5x5_Wall" type="CSGBox3D" parent="Greyboxing/OriginalShapes" unique_id=1552530325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 5)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(5, 5, 1)
+
+[node name="10x10_Wall" type="CSGBox3D" parent="Greyboxing/OriginalShapes" unique_id=1263823571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 10)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(10, 10, 1)
+
+[node name="20x10_Wall" type="CSGBox3D" parent="Greyboxing/OriginalShapes" unique_id=265314065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 15)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(20, 10, 1)
+
+[node name="Pillar" type="CSGBox3D" parent="Greyboxing/OriginalShapes" unique_id=688466172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 20)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(1, 5, 1)
